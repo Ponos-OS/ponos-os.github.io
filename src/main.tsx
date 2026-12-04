@@ -6,7 +6,7 @@ import { App } from './App';
 import './styles.css';
 
 createRoot(document.getElementById('app')!).render(
-    <StrictMode>
-        <App />
-    </StrictMode>,
+  <StrictMode>
+    <App />
+  </StrictMode>,
 );

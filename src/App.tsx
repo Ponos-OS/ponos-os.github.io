@@ -1,7 +1,7 @@
-import { ArrowUpRight } from "./components/Icons";
-import { useEffect } from "react";
-import { SocialLinks } from "./components/SocialLinks";
-import projectGroups from "./data/projects.json";
+import { ArrowUpRight } from './components/Icons';
+import { useEffect } from 'react';
+import { SocialLinks } from './components/SocialLinks';
+import projectGroups from './data/projects.json';
 
 interface Project {
   name: string;
@@ -11,25 +11,25 @@ interface Project {
 }
 
 const projects: Project[] =
-  projectGroups.find((group) => group.type === "org")?.projects ?? [];
+  projectGroups.find((group) => group.type === 'org')?.projects ?? [];
 
 const principles = [
   {
-    title: "Effort that compounds",
-    text: "Learning, writing and making are hard work. We build tools that make each hour of effort count for more.",
+    title: 'Effort that compounds',
+    text: 'Learning, writing and making are hard work. We build tools that make each hour of effort count for more.',
   },
   {
-    title: "Thoughtful by default",
-    text: "Small, focused and carefully designed. We would rather do one thing well than pile on features.",
+    title: 'Thoughtful by default',
+    text: 'Small, focused and carefully designed. We would rather do one thing well than pile on features.',
   },
   {
-    title: "Open where it counts",
-    text: "Many of our projects are open source on GitHub. Use them, learn from them, fork them, or help us improve them.",
+    title: 'Open where it counts',
+    text: 'Many of our projects are open source on GitHub. Use them, learn from them, fork them, or help us improve them.',
   },
 ];
 
 const currentYear = new Date().getFullYear();
-const pad = (i: number) => String(i + 1).padStart(2, "0");
+const pad = (i: number) => String(i + 1).padStart(2, '0');
 
 /** Fades `.reveal` elements in as they scroll into view. */
 function useReveal() {
@@ -38,14 +38,14 @@ function useReveal() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("in");
+            entry.target.classList.add('in');
             io.unobserve(entry.target);
           }
         }
       },
       { threshold: 0.12 },
     );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 }
@@ -123,7 +123,7 @@ export function App() {
                   {project.links.map((link, j) => (
                     <a
                       key={link.address}
-                      className={`btn btn-sm ${j === 0 ? "btn-solid" : "btn-ghost"}`}
+                      className={`btn btn-sm ${j === 0 ? 'btn-solid' : 'btn-ghost'}`}
                       href={link.address}
                       target="_blank"
                       rel="noopener noreferrer"

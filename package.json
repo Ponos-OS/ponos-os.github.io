@@ -1,31 +1,33 @@
 {
-    "name": "ponos-os.github.io",
-    "private": true,
-    "version": "0.0.1",
-    "license": "MIT",
-    "type": "module",
-    "scripts": {
-        "dev": "vite",
-        "build": "pnpm lint && tsc && vite build",
-        "preview": "vite preview",
-        "lint": "oxlint",
-        "format": "oxfmt",
-        "format:check": "oxfmt --check"
-    },
-    "dependencies": {
-        "@fontsource-variable/instrument-sans": "^5.3.0",
-        "@fontsource-variable/literata": "^5.3.0",
-        "react": "^19.3.1",
-        "react-dom": "^19.3.1",
-        "simple-icons": "^16.39.0"
-    },
-    "devDependencies": {
-        "@types/react": "^19.3.3",
-        "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.3.1",
-        "oxfmt": "^0.81.0",
-        "oxlint": "^1.96.0",
-        "typescript": "^7.0.2",
-        "vite": "^8.4.1"
-    }
+  "name": "ponos-os.github.io",
+  "private": true,
+  "version": "0.0.1",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm lint && tsc && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/literata": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.39.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "husky": "^9.1.7",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
 }
