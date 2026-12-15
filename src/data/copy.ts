@@ -50,8 +50,4 @@ export const copy = {
     { href: '#about', label: 'About' },
     { href: '#connect', label: 'Connect' },
   ],
-  notFound: "We couldn't find that policy version.",
-  contact: 'Contact:',
-  version: 'Version',
-  lastUpdated: 'Last updated:',
 };
