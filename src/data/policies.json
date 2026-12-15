@@ -1,0 +1,39 @@
+{
+  "polyquest": {
+    "name": "Polyquest",
+    "versions": {
+      "v1": {
+        "updated": "14 December 2026",
+        "intro": "Polyquest is published by Ponos-OS.",
+        "contact": "kasir.barati@gmail.com",
+        "sections": [
+          {
+            "heading": "Data in the Game",
+            "paragraphs": [
+              "The game does not collect, share or sell personal data. It has no accounts, ads or analytics. Your high score is stored on your device and is not sent to us. Your device's backup service may include it in backups."
+            ]
+          },
+          {
+            "heading": "Contacting Us",
+            "paragraphs": [
+              "If you email us, we use your address and message only to reply, based on our legitimate interest in answering you. We delete them when no longer needed. Our email provider processes these messages for us and may store them outside your country.",
+              "You may ask us to access, correct, delete or restrict the use of your messages, or object to our using them. You may complain to us, and we will acknowledge your complaint within 30 days. You may also complain to your local data protection authority."
+            ]
+          },
+          {
+            "heading": "Children",
+            "paragraphs": [
+              "Children may play Polyquest. We do not knowingly collect personal information from anyone, including children under 13."
+            ]
+          },
+          {
+            "heading": "Changes",
+            "paragraphs": [
+              "We will update this policy before our data practices change."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

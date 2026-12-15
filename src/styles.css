@@ -432,3 +432,33 @@ ul {
     transform: none;
   }
 }
+
+/* Policy pages */
+.policy {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+.policy h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.25;
+}
+.policy h2 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.35rem;
+}
+.policy p {
+  margin-bottom: 1rem;
+  color: var(--gray-300);
+  line-height: 1.7;
+}
+.policy .updated {
+  color: var(--gray-400);
+  font-size: 0.9rem;
+}
+.policy a {
+  color: var(--blue-300);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
