@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router';
+
 import policies from './data/policies.json';
 
 interface PolicyVersion {
@@ -13,6 +14,9 @@ interface GamePolicies {
   versions: Record<string, PolicyVersion>;
 }
 
+const para = 'mb-4 leading-relaxed text-ink-300';
+const main = 'mx-auto max-w-3xl px-5 pt-12 pb-16 sm:px-6 sm:pt-16';
+const heading = 'mb-2 text-3xl leading-tight sm:text-4xl';
 const games: Record<string, GamePolicies> = policies;
 
 export function PrivacyPolicy() {
@@ -36,28 +40,36 @@ export function PrivacyPolicy() {
 
   if (!policy || !content) {
     return (
-      <main className="policy">
-        <h1>{title}</h1>
-        <p>We couldn't find that policy version.</p>
+      <main className={main}>
+        <h1 className={heading}>{title}</h1>
+        <p className={para}>We couldn't find that policy version.</p>
       </main>
     );
   }
 
   return (
-    <main className="policy">
-      <h1>{title}</h1>
-      <p className="updated">
+    <main className={main}>
+      <h1 className={heading}>{title}</h1>
+      <p className="mb-4 text-sm text-ink-400">
         Version {version.replace(/^v/, '')} · Last updated: {content.updated}
       </p>
-      <p>
+      <p className={para}>
         {content.intro} Contact:{' '}
-        <a href={`mailto:${content.contact}`}>{content.contact}</a>.
+        <a
+          className="text-accent-300 underline underline-offset-4"
+          href={`mailto:${content.contact}`}
+        >
+          {content.contact}
+        </a>
+        .
       </p>
       {content.sections.map((section) => (
         <section key={section.heading}>
-          <h2>{section.heading}</h2>
+          <h2 className="mt-8 mb-2 text-xl sm:text-2xl">{section.heading}</h2>
           {section.paragraphs.map((text) => (
-            <p key={text}>{text}</p>
+            <p className={para} key={text}>
+              {text}
+            </p>
           ))}
         </section>
       ))}

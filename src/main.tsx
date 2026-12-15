@@ -3,9 +3,10 @@ import '@fontsource-variable/literata';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
+
 import { App } from './App';
 import { PrivacyPolicy } from './PrivacyPolicy';
-import './styles.css';
+import './index.css';
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>

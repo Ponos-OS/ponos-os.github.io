@@ -10,7 +10,6 @@
   "trailingComma": "all",
   "semi": true,
   "singleQuote": true,
-  "sortPackageJson": false,
   "overrides": [
     {
       "files": ["*.yml", "*.yaml"],
@@ -21,5 +20,21 @@
       "options": { "tabWidth": 2 }
     }
   ],
-  "ignorePatterns": ["dist", "pnpm-lock.yaml"]
+  "ignorePatterns": ["dist", "pnpm-lock.yaml"],
+  "sortPackageJson": { "sortScripts": true },
+  "sortTailwindcss": {
+    "stylesheet": "./src/index.css",
+    "functions": ["cva"]
+  },
+  "sortImports": {
+    "groups": [
+      "type-import",
+      ["value-builtin", "value-external"],
+      "type-internal",
+      "value-internal",
+      ["type-parent", "type-sibling", "type-index"],
+      ["value-parent", "value-sibling", "value-index"],
+      "unknown"
+    ]
+  }
 }

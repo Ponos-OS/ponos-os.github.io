@@ -1,5 +1,5 @@
-import { AtSign } from './Icons';
 import type { ReactNode } from 'react';
+
 import {
   siDevdotto,
   siFacebook,
@@ -8,6 +8,8 @@ import {
   siReddit,
   siX,
 } from 'simple-icons';
+
+import { AtSign } from './Icons';
 
 // Brand logos come from simple-icons.
 function BrandIcon({ path }: { path: string }) {
@@ -79,18 +81,24 @@ const socialLinks: SocialLink[] = [
 
 export function SocialLinks() {
   return (
-    <ul className="socials" aria-label="Social media">
+    <ul
+      className="flex flex-wrap justify-center gap-2"
+      aria-label="Social media"
+    >
       {socialLinks.map((link) => (
         <li key={link.title}>
           <a
-            className="social"
+            className="group relative grid size-11 place-items-center rounded-full border border-ink-700 bg-ink-900 text-ink-300 transition duration-150 hover:-translate-y-0.5 hover:border-accent-400 hover:text-accent-300"
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={link.title}
           >
             {link.icon}
-            <span className="tip" aria-hidden="true">
+            <span
+              className="pointer-events-none absolute bottom-full mb-2 translate-y-1 rounded-md bg-ink-700 px-2 py-0.5 text-xs whitespace-nowrap text-snow opacity-0 transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+              aria-hidden="true"
+            >
               {link.title}
             </span>
           </a>

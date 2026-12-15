@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+/* Palette copied from smart-novel (apps/frontend/src/styles.css): navy ink surfaces, sky accent. */
+@theme static {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Literata Variable', ui-serif, Georgia, serif;
+
+  --color-snow: #f1f5f9;
+  --color-ink-200: #d5dde8;
+  --color-ink-300: #b4c0d3;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #5b6b8c;
+  --color-ink-600: #2c3c5e;
+  --color-ink-700: #1d2a47;
+  --color-ink-800: #131f38;
+  --color-ink-900: #0d1526;
+  --color-ink-950: #050a18;
+
+  --color-accent-200: #b8dcff;
+  --color-accent-300: #7cc2ff;
+  --color-accent-400: #4dacff;
+  --color-accent-500: #2b9bff;
+  --color-accent-600: #1b86ec;
+  --color-accent-800: #14558f;
+  --color-accent-950: #0a2540;
+
+  --animate-rise: rise 0.9s ease both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--spacing) * 5));
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    @apply scroll-pt-20 scroll-smooth;
+  }
+  body {
+    background: var(--color-ink-950);
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--color-accent-800);
+    color: var(--color-snow);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Multi-layer backgrounds that are clearer as CSS than as arbitrary values. */
+@utility bg-hero {
+  background:
+    radial-gradient(
+      60rem 36rem at 50% -10%,
+      var(--color-accent-950),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 30rem at 90% 80%,
+      color-mix(in srgb, var(--color-accent-800) 35%, transparent),
+      transparent 70%
+    ),
+    var(--color-ink-950);
+}
+@utility bg-connect {
+  background:
+    radial-gradient(
+      30rem 16rem at 50% 0%,
+      var(--color-accent-950),
+      transparent 75%
+    ),
+    var(--color-ink-900);
+}
+/* Full-screen hero, capped at 60rem (240 spacing units) on very tall screens. */
+@utility min-h-hero {
+  min-height: min(100svh, calc(var(--spacing) * 240));
+}
+@utility hero-grid {
+  background-image:
+    linear-gradient(var(--color-ink-700) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-ink-700) 1px, transparent 1px);
+  background-size: calc(var(--spacing) * 14) calc(var(--spacing) * 14);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+}
+
+/* Fades in once useReveal() adds `.in`. */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(calc(var(--spacing) * 4));
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  &.in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
