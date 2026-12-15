@@ -9,22 +9,8 @@ import {
   siX,
 } from 'simple-icons';
 
-import { AtSign } from './Icons';
-
-// Brand logos come from simple-icons.
-function BrandIcon({ path }: { path: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="22"
-      height="22"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d={path} />
-    </svg>
-  );
-}
+import { AtSign } from './AtSign';
+import { BrandIcon } from './BrandIcon';
 
 // simple-icons has no LinkedIn logo.
 const linkedInPath =

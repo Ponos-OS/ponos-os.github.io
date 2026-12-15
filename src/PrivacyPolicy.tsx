@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router';
 
+import { copy } from './data/copy';
 import policies from './data/policies.json';
 
 interface PolicyVersion {
@@ -42,7 +43,7 @@ export function PrivacyPolicy() {
     return (
       <main className={main}>
         <h1 className={heading}>{title}</h1>
-        <p className={para}>We couldn't find that policy version.</p>
+        <p className={para}>{copy.notFound}</p>
       </main>
     );
   }
@@ -51,17 +52,17 @@ export function PrivacyPolicy() {
     <main className={main}>
       <h1 className={heading}>{title}</h1>
       <p className="mb-4 text-sm text-ink-400">
-        Version {version.replace(/^v/, '')} · Last updated: {content.updated}
+        {`${copy.version} ${version.replace(/^v/, '')} · ${copy.lastUpdated} ${content.updated}`}
       </p>
       <p className={para}>
-        {content.intro} Contact:{' '}
+        {content.intro} {copy.contact}{' '}
         <a
           className="text-accent-300 underline underline-offset-4"
           href={`mailto:${content.contact}`}
         >
           {content.contact}
         </a>
-        .
+        {'.'}
       </p>
       {content.sections.map((section) => (
         <section key={section.heading}>

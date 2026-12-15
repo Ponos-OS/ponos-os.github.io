@@ -116,7 +116,7 @@
     "react/hook-use-state": "error",
     "react/rule-suppression": "error",
     // "react/forbid-dom-props": ["error", { "forbid": [] }], fill the things you wanna forbid
-    // "react/react-in-jsx-scope": "off", Enabling it would hurt. It just demands import React in every JSX file, which moder react setup doesn't need.
+    "react/react-in-jsx-scope": "off", // Enabling it would hurt. It just demands import React in every JSX file, which the automatic JSX runtime ("jsx": "react-jsx") doesn't need.
     "react/state-in-constructor": ["error", "never"], // ErrorBoundary has to be a class component. React catches render errors from its children through static getDerivedStateFromError and componentDidCatch, and React has no hook for either. There is no way to write an error boundary as a function component.
     "react/forbid-component-props": "off", // It bans className on components. which makes it harder to stick to existing convension
     "react/jsx-filename-extension": ["error", { "extensions": [".tsx"] }],
