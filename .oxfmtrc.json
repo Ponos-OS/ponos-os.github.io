@@ -20,7 +20,12 @@
       "options": { "tabWidth": 2 }
     }
   ],
-  "ignorePatterns": ["dist", "pnpm-lock.yaml", "public/games"],
+  "ignorePatterns": [
+    "dist",
+    "pnpm-lock.yaml",
+    "public/games",
+    "public/google*.html"
+  ],
   "sortPackageJson": { "sortScripts": true },
   "sortTailwindcss": {
     "stylesheet": "./src/index.css",
